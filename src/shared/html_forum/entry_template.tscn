@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://rf5rwhqqlx20"]
+
+[node name="EntryTemplate" type="ScrollContainer" unique_id=191688722]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Container" type="VBoxContainer" parent="." unique_id=888262517]
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Parent Entry" type="VBoxContainer" parent="Container" unique_id=2051279519]
+layout_mode = 2
+
+[node name="Title" type="RichTextLabel" parent="Container/Parent Entry" unique_id=1283767737]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.53333336, 0.9490196, 0.9098039, 1)
+theme_override_font_sizes/normal_font_size = 10
+fit_content = true
+scroll_active = false
+
+[node name="HSplitContainer" type="HBoxContainer" parent="Container/Parent Entry" unique_id=1376257049]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="Container/Parent Entry/HSplitContainer" unique_id=1375248586]
+custom_minimum_size = Vector2(20, 0)
+custom_maximum_size = Vector2(20, -1)
+layout_mode = 2
+
+[node name="Content" type="RichTextLabel" parent="Container/Parent Entry/HSplitContainer" unique_id=957087594]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.53333336, 0.9490196, 0.9098039, 1)
+theme_override_font_sizes/normal_font_size = 10
+fit_content = true
+scroll_active = false
+
+[node name="Comments" type="VBoxContainer" parent="Container" unique_id=1556940558]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Container/Comments" unique_id=113080391]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="HSplitContainer" type="HBoxContainer" parent="Container/Comments" unique_id=1017082059]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="Container/Comments/HSplitContainer" unique_id=1504322187]
+custom_minimum_size = Vector2(40, 0)
+custom_maximum_size = Vector2(40, -1)
+layout_mode = 2
+
+[node name="Comment" type="RichTextLabel" parent="Container/Comments/HSplitContainer" unique_id=108734446]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.53333336, 0.9490196, 0.9098039, 1)
+theme_override_font_sizes/normal_font_size = 10
+fit_content = true
+scroll_active = false

@@ -1,8 +1,6 @@
 class_name EnemyActor
 extends CharacterBody3D
 
-const CUSTOM_FLOAT_MAX = 1.79769e308
-
 @export var speed := 5.0
 @export var idle_wander_distance := 20
 @export var push_force: float = 1.0
@@ -46,7 +44,7 @@ func is_group_member_nearby(group_name: StringName, desired_dist: float) -> bool
 
 func get_closest_target(group_name: StringName) -> Node3D:
 	var nodes = get_tree().get_nodes_in_group(group_name)
-	var closest_distance: float = CUSTOM_FLOAT_MAX
+	var closest_distance: float = INF
 	var closest_index: int = -1
 	for i in nodes.size():
 		var distance := global_position.distance_to(nodes[i].global_position)

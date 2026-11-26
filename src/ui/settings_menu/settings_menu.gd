@@ -36,7 +36,7 @@ func _reset_tab_container():
 
 
 func _close_settings_window():
-	Settings.load_settings()
+	SettingsManager.load_settings()
 	hide()
 
 
@@ -49,14 +49,14 @@ func _on_back_pressed():
 
 
 func _on_reset_pressed():
-	Settings.load_settings()
+	SettingsManager.load_settings()
 	_reset_tab_container()
 
 
 func _on_save_pressed():
-	Settings.save_settings()
+	SettingsManager.save_settings()
 
 
 func _on_default_pressed():
-	Settings.reset_settings()
+	SettingsManager.reset_settings()
 	_reset_tab_container()

@@ -1,13 +1,12 @@
 class_name Setting
+extends Resource
 
 signal updated(value: Variant)
 
-var _path: SettingPath
-var path: SettingPath:
+@export var _default_value: Variant
+var default_value: Variant:
 	get:
-		return _path
-
-var _default_value: Variant
+		return _default_value
 
 var _value: Variant
 var value: Variant:
@@ -17,12 +16,13 @@ var value: Variant:
 		_value = new_value
 		updated.emit(new_value)
 
-func _init(setting_path: SettingPath, default_value: Variant) -> void:
-	_default_value = default_value
-	_value = default_value
-	_path = setting_path
-	
-	SettingsManager.register_setting(self)
+func _init() -> void:
+	# Not using `SettingManager.register_setting()` here,
+	# because `@export` variables and `resource_path` are not initialized yet
+	SettingsManager.queue_register_setting(self)
 
-func restore_default():
+func initialize() -> void:
+	_value = _default_value
+
+func restore_default() -> void:
 	value = _default_value

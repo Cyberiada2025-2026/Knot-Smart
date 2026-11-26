@@ -1,53 +1,51 @@
 extends Node
 
-@export var _settings_file_path: String = "user://settings.json"
+@export var _settings_file_path: String = "user://settings.cfg"
 
+var _unregistered_settings: Array[Setting]
 var _settings: Dictionary[String, Setting]
-# It would be nice if this could be a Dictionary[SettingsPath, Setting],
-# however all Godot objects are reference-types,
-# so when we add a SettingsPath.new(["abc"]) to this dictionary
-# and then check if it contains SettingsPath.new(["abc"]), it will always return false.
-#
-# Anyways, the key of this ditionary should be just str(your_setting_path)
 
 
 func _ready() -> void:
+	register_queued_settings()
+	
 	if FileAccess.file_exists(_settings_file_path):
 		load_settings()
 	else:
 		save_settings()
 
+func queue_register_setting(setting: Setting) -> void:
+	_unregistered_settings.append(setting)
+
+func register_queued_settings() -> void:
+	for setting in _unregistered_settings:
+		register_setting(setting)
+	_unregistered_settings.clear()
 
 func register_setting(setting: Setting) -> void:
-	_settings[str(setting.path)] = setting
+	setting.initialize()
+	_settings[setting.resource_path] = setting
 
 
 func load_settings() -> void:
-	var file := FileAccess.open(_settings_file_path, FileAccess.READ)
-	if file == null:
-		printerr("could not open settings file: ", _settings_file_path)
+	var settings_config = ConfigFile.new()
+	var error = settings_config.load(_settings_file_path)
+	if error != OK:
+		printerr(error)
 		return
-	var settings_string = file.get_as_text()
-	var settings_dict = JSON.parse_string(settings_string)
 	
-	for path in DictionaryUtilities.get_all_leaf_paths(settings_dict):
-		var setting_path := SettingPath.new(path)
-		if str(setting_path) not in _settings:
-			push_warning("Unrecognized setting (" + str(path) + ") found in " + _settings_file_path)
-			continue
-		_settings[str(setting_path)].value = DictionaryUtilities.get_value_at_path(settings_dict, path)
+	for key in settings_config.get_section_keys("Settings"):
+		if _settings.has(key):
+			_settings[key].value = settings_config.get_value("Settings", key)
 
 
 func save_settings() -> void:
-	var serialized_settings = {}
+	var settings_config = ConfigFile.new()
 	for key in _settings:
-		var setting_path = key
-		var setting = _settings[setting_path]
-		DictionaryUtilities.set_value_at_path(serialized_settings, setting.path.path_array, setting.value)
+		var setting = _settings[key]
+		settings_config.set_value("Settings", key, setting.value)
 	
-	var settings_string = JSON.stringify(serialized_settings, "\t", false)
-	var file := FileAccess.open(_settings_file_path, FileAccess.WRITE)
-	file.store_string(settings_string)
+	settings_config.save(_settings_file_path)
 
 
 ## Overwrites the user setting file with the contents of default settings.

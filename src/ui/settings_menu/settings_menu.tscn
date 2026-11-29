@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b8xvxdpjocca2" path="res://ui/settings_menu/settings_menu.gd" id="1_cobfr"]
 [ext_resource type="PackedScene" uid="uid://c7bjhdm62rspp" path="res://ui/settings_menu/settings_tab_container.tscn" id="2_kvsec"]
+[ext_resource type="Script" uid="uid://c8bvmoi55uhoe" path="res://autoload/settings/setting_connector.gd" id="3_p8urx"]
+[ext_resource type="Resource" uid="uid://bpiqwwpxhmusu" path="res://settings/accessibility/use_crt_filter.tres" id="4_gjkyi"]
+[ext_resource type="Resource" uid="uid://cihylgslbneyi" path="res://settings/graphics/field_of_view.tres" id="4_rnc5y"]
+[ext_resource type="Resource" uid="uid://bubgalsm528sr" path="res://settings/audio/volume_main.tres" id="5_58eej"]
+[ext_resource type="Resource" uid="uid://4prx2q5u1bk3" path="res://settings/debug/test_setting.tres" id="5_tl6ag"]
 
 [node name="SettingsMenu" type="Control" unique_id=1349960264 node_paths=PackedStringArray("tab_container")]
 visible = false
@@ -54,114 +59,138 @@ text = "default"
 layout_mode = 2
 current_tab = 0
 
-[node name="general" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=825799822]
+[node name="general" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=1982176698]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/general" unique_id=1982872587]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/general" unique_id=1351163592]
 layout_mode = 2
 
-[node name="graphics" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=1533625930]
+[node name="graphics" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=306843456]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/graphics" unique_id=273264587]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/graphics" unique_id=1404515825]
 layout_mode = 2
 
-[node name="field_of_view" type="HBoxContainer" parent="VBoxContainer/SettingsTabContainer/graphics/SettingsVBoxContainer" unique_id=1708197249]
+[node name="field_of_view" type="HBoxContainer" parent="VBoxContainer/SettingsTabContainer/graphics/SettingsVBoxContainer" unique_id=1300557138]
 layout_mode = 2
 
-[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/graphics/SettingsVBoxContainer/field_of_view" unique_id=170057584]
+[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/graphics/SettingsVBoxContainer/field_of_view" unique_id=1510673654]
 layout_mode = 2
 text = "field_of_view"
 
-[node name="SettingSpinbox" type="SpinBox" parent="VBoxContainer/SettingsTabContainer/graphics/SettingsVBoxContainer/field_of_view" unique_id=195338755]
+[node name="SettingSpinbox" type="SpinBox" parent="VBoxContainer/SettingsTabContainer/graphics/SettingsVBoxContainer/field_of_view" unique_id=911109581]
 layout_mode = 2
 step = 0.5
 value = 90.0
 allow_greater = true
 allow_lesser = true
 
-[node name="audio" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=1134215001]
+[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsTabContainer/graphics/SettingsVBoxContainer/field_of_view/SettingSpinbox" unique_id=455836534]
+script = ExtResource("3_p8urx")
+setting = ExtResource("4_rnc5y")
+
+[node name="audio" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=263921868]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/audio" unique_id=219418882]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/audio" unique_id=1312517712]
 layout_mode = 2
 
-[node name="volume_main" type="HBoxContainer" parent="VBoxContainer/SettingsTabContainer/audio/SettingsVBoxContainer" unique_id=1444054707]
+[node name="volume_main" type="HBoxContainer" parent="VBoxContainer/SettingsTabContainer/audio/SettingsVBoxContainer" unique_id=715499222]
 layout_mode = 2
 
-[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/audio/SettingsVBoxContainer/volume_main" unique_id=1178471935]
+[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/audio/SettingsVBoxContainer/volume_main" unique_id=1281103214]
 layout_mode = 2
 text = "volume_main"
 
-[node name="SettingSpinbox" type="SpinBox" parent="VBoxContainer/SettingsTabContainer/audio/SettingsVBoxContainer/volume_main" unique_id=1446197163]
+[node name="SettingSpinbox" type="SpinBox" parent="VBoxContainer/SettingsTabContainer/audio/SettingsVBoxContainer/volume_main" unique_id=963044394]
 layout_mode = 2
 step = 0.5
 allow_greater = true
 allow_lesser = true
 
-[node name="gameplay" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=1265105740]
+[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsTabContainer/audio/SettingsVBoxContainer/volume_main/SettingSpinbox" unique_id=1805735218]
+script = ExtResource("3_p8urx")
+setting = ExtResource("5_58eej")
+
+[node name="gameplay" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=5655085]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/gameplay" unique_id=1504869132]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/gameplay" unique_id=14419681]
 layout_mode = 2
 
-[node name="accessibility" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=2094297000]
+[node name="accessibility" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=957938423]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 4
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/accessibility" unique_id=100702272]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/accessibility" unique_id=1143100089]
 layout_mode = 2
 
-[node name="use_crt_filter" type="HBoxContainer" parent="VBoxContainer/SettingsTabContainer/accessibility/SettingsVBoxContainer" unique_id=1260447715]
+[node name="use_crt_filter" type="HBoxContainer" parent="VBoxContainer/SettingsTabContainer/accessibility/SettingsVBoxContainer" unique_id=66756343]
 layout_mode = 2
 
-[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/accessibility/SettingsVBoxContainer/use_crt_filter" unique_id=373442604]
+[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/accessibility/SettingsVBoxContainer/use_crt_filter" unique_id=2071248398]
 layout_mode = 2
 text = "use_crt_filter"
 
-[node name="SettingCheckbox" type="CheckBox" parent="VBoxContainer/SettingsTabContainer/accessibility/SettingsVBoxContainer/use_crt_filter" unique_id=1949149070]
+[node name="SettingCheckbox" type="CheckBox" parent="VBoxContainer/SettingsTabContainer/accessibility/SettingsVBoxContainer/use_crt_filter" unique_id=748008031]
 layout_mode = 2
 button_pressed = true
 
-[node name="debug" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=2008146518]
+[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsTabContainer/accessibility/SettingsVBoxContainer/use_crt_filter/SettingCheckbox" unique_id=86446798]
+script = ExtResource("3_p8urx")
+setting = ExtResource("4_gjkyi")
+
+[node name="debug" type="ScrollContainer" parent="VBoxContainer/SettingsTabContainer" unique_id=623725410]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 5
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/debug" unique_id=1228267492]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsTabContainer/debug" unique_id=540559623]
 layout_mode = 2
 
-[node name="random_value" type="HBoxContainer" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer" unique_id=1302924717]
+[node name="random_value" type="HBoxContainer" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer" unique_id=2056789130]
 layout_mode = 2
 
-[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/random_value" unique_id=2008104912]
+[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/random_value" unique_id=639004762]
 layout_mode = 2
 text = "random_value"
 
-[node name="SettingErrorLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/random_value" unique_id=1228921079]
+[node name="SettingErrorLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/random_value" unique_id=1975209153]
 self_modulate = Color(1, 0, 0, 1)
 layout_mode = 2
 text = "<null> unsupported type: Nil"
 
-[node name="teeest" type="HBoxContainer" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer" unique_id=1132966993]
+[node name="teeest" type="HBoxContainer" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer" unique_id=995701088]
 layout_mode = 2
 
-[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/teeest" unique_id=1242361893]
+[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/teeest" unique_id=979521319]
 layout_mode = 2
 text = "teeest"
 
-[node name="SettingCheckbox" type="CheckBox" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/teeest" unique_id=2112505462]
+[node name="SettingCheckbox" type="CheckBox" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/teeest" unique_id=1194543565]
 layout_mode = 2
+
+[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/teeest/SettingCheckbox" unique_id=1113385127]
+script = ExtResource("3_p8urx")
+setting = ExtResource("5_tl6ag")
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Reset" to="." method="_on_reset_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Save" to="." method="_on_save_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Default" to="." method="_on_default_pressed"]
+[connection signal="value_changed" from="VBoxContainer/SettingsTabContainer/graphics/SettingsVBoxContainer/field_of_view/SettingSpinbox" to="VBoxContainer/SettingsTabContainer/graphics/SettingsVBoxContainer/field_of_view/SettingSpinbox/SettingConnector" method="set_setting_value"]
+[connection signal="setting_updated" from="VBoxContainer/SettingsTabContainer/graphics/SettingsVBoxContainer/field_of_view/SettingSpinbox/SettingConnector" to="VBoxContainer/SettingsTabContainer" method="_set_spinbox_value" flags=18]
+[connection signal="value_changed" from="VBoxContainer/SettingsTabContainer/audio/SettingsVBoxContainer/volume_main/SettingSpinbox" to="VBoxContainer/SettingsTabContainer/audio/SettingsVBoxContainer/volume_main/SettingSpinbox/SettingConnector" method="set_setting_value"]
+[connection signal="setting_updated" from="VBoxContainer/SettingsTabContainer/audio/SettingsVBoxContainer/volume_main/SettingSpinbox/SettingConnector" to="VBoxContainer/SettingsTabContainer" method="_set_spinbox_value" flags=18]
+[connection signal="toggled" from="VBoxContainer/SettingsTabContainer/accessibility/SettingsVBoxContainer/use_crt_filter/SettingCheckbox" to="VBoxContainer/SettingsTabContainer/accessibility/SettingsVBoxContainer/use_crt_filter/SettingCheckbox/SettingConnector" method="set_setting_value"]
+[connection signal="setting_updated" from="VBoxContainer/SettingsTabContainer/accessibility/SettingsVBoxContainer/use_crt_filter/SettingCheckbox/SettingConnector" to="VBoxContainer/SettingsTabContainer" method="_set_checkbox_state" flags=18]
+[connection signal="toggled" from="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/teeest/SettingCheckbox" to="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/teeest/SettingCheckbox/SettingConnector" method="set_setting_value"]
+[connection signal="setting_updated" from="VBoxContainer/SettingsTabContainer/debug/SettingsVBoxContainer/teeest/SettingCheckbox/SettingConnector" to="VBoxContainer/SettingsTabContainer" method="_set_checkbox_state" flags=18]

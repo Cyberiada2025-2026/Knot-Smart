@@ -77,9 +77,18 @@ func _create_checkbox(container: Container, setting: Setting) -> void:
 	var checkbox = CheckBox.new()
 	checkbox.name = "SettingCheckbox"
 	checkbox.button_pressed = setting.value
-	checkbox.toggled.connect(func(new_state: bool): setting.value = new_state)
 	label_container.add_child(checkbox)
 	checkbox.owner = get_tree().edited_scene_root
+	
+	var connector = SettingConnector.new()
+	connector.name = "SettingConnector"
+	connector.setting = setting
+	checkbox.add_child(connector)
+	connector.owner = get_tree().edited_scene_root
+	checkbox.toggled.connect(connector.set_setting_value, CONNECT_PERSIST)
+	
+	connector.setting_updated.connect(_set_checkbox_state, CONNECT_PERSIST | CONNECT_APPEND_SOURCE_OBJECT)
+	
 
 
 func _create_spinbox(container: Container, setting: Setting) -> void:
@@ -91,10 +100,17 @@ func _create_spinbox(container: Container, setting: Setting) -> void:
 	spinbox.allow_lesser = true
 	spinbox.step = 0.5
 	spinbox.value = setting.value
-
-	spinbox.value_changed.connect(func(new_value: float): setting.value = new_value)
 	label_container.add_child(spinbox)
 	spinbox.owner = get_tree().edited_scene_root
+	
+	var connector = SettingConnector.new()
+	connector.name = "SettingConnector"
+	connector.setting = setting
+	spinbox.add_child(connector)
+	connector.owner = get_tree().edited_scene_root
+	
+	spinbox.value_changed.connect(connector.set_setting_value, CONNECT_PERSIST)
+	connector.setting_updated.connect(_set_spinbox_value, CONNECT_PERSIST | CONNECT_APPEND_SOURCE_OBJECT)
 
 
 func _create_line_entry(container: Container, setting: Setting) -> void:
@@ -103,10 +119,17 @@ func _create_line_entry(container: Container, setting: Setting) -> void:
 	var entry = LineEdit.new()
 	entry.name = "SettingLineEdit"
 	entry.text = setting.value
-
-	entry.text_changed.connect(func(new_value: String): setting.value = new_value)
 	label_container.add_child(entry)
 	entry.owner = get_tree().edited_scene_root
+	
+	var connector = SettingConnector.new()
+	connector.name = "SettingConnector"
+	connector.setting = setting
+	entry.add_child(connector)
+	connector.owner = get_tree().edited_scene_root
+	
+	entry.text_changed.connect(connector.set_setting_value, CONNECT_PERSIST)
+	connector.setting_updated.connect(_set_entry_text, CONNECT_PERSIST | CONNECT_APPEND_SOURCE_OBJECT)
 
 
 func _create_error_label(container: Container, setting: Setting) -> void:
@@ -118,3 +141,13 @@ func _create_error_label(container: Container, setting: Setting) -> void:
 	label.text = str(setting.value) + " unsupported type: " + type_string(typeof(setting.value))
 	label_container.add_child(label)
 	label.owner = get_tree().edited_scene_root
+
+
+func _set_checkbox_state(state: bool, setting_connector: Node) -> void:
+	setting_connector.get_parent().button_pressed = state
+
+func _set_spinbox_value(value: float, setting_connector: Node) -> void:
+	setting_connector.get_parent().value = value
+
+func _set_entry_text(text: String, setting_connector: Node) -> void:
+	setting_connector.get_parent().text = text

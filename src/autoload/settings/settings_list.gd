@@ -5,17 +5,22 @@ extends Node
 class _General:
 	pass
 
+
 class _Graphics:
 	var field_of_view := preload("res://settings/graphics/field_of_view.tres")
+
 
 class _Audio:
 	var volume_main := preload("res://settings/audio/volume_main.tres")
 
+
 class _Gameplay:
 	pass
 
+
 class _Accessibility:
 	var use_crt_filter := preload("res://settings/accessibility/use_crt_filter.tres")
+
 
 class _Debug:
 	var random_value := preload("res://settings/debug/random_value.tres")

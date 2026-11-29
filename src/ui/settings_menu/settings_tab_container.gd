@@ -17,6 +17,7 @@ func _remove() -> void:
 			child.name += "_removed"
 			child.queue_free()
 
+
 func _generate() -> void:
 	_remove()
 	for group in setting_groups:
@@ -27,7 +28,7 @@ func _generate() -> void:
 		new_tab.name = group
 		add_child(new_tab)
 		new_tab.owner = get_tree().edited_scene_root
-		
+
 		var v_box_container = VBoxContainer.new()
 		v_box_container.name = "SettingsVBoxContainer"
 		new_tab.add_child(v_box_container)
@@ -38,15 +39,17 @@ func _generate() -> void:
 func _init_settings_tab(container: Container, group_property_name: String) -> void:
 	var settings_group = SettingsList.get(group_property_name)
 	for property in settings_group.get_property_list():
-		if property.class_name != "Setting": #todo?
+		if property.class_name != "Setting":  #todo?
 			continue
 		var setting = settings_group.get(property.name)
 		if setting == null:
 			printerr(
-				"Setting ", property.name, " is null. If this setting was just added",
-				" to SettingsList, restarting Godot should help. (I know that's stupid)"
+				"Setting ",
+				property.name,
+				" is null. If this setting was just added",
+				" to SettingsList, restarting Godot should help. (I know that sounds stupid)"
 			)
-		
+
 		match typeof(setting.value):
 			TYPE_BOOL:
 				_create_checkbox(container, setting)
@@ -56,7 +59,11 @@ func _init_settings_tab(container: Container, group_property_name: String) -> vo
 				_create_line_entry(container, setting)
 			_:
 				printerr(
-					str(setting.resource_path) + ": unsupported type: " + type_string(typeof(setting.value))
+					(
+						str(setting.resource_path)
+						+ ": unsupported type: "
+						+ type_string(typeof(setting.value))
+					)
 				)
 				_create_error_label(container, setting)
 
@@ -66,7 +73,7 @@ func _create_container_with_label(container: Container, setting: Setting) -> HBo
 	h_box_container.name = setting.display_name
 	container.add_child(h_box_container)
 	h_box_container.owner = get_tree().edited_scene_root
-	
+
 	var label = Label.new()
 	label.name = "SettingLabel"
 	label.text = setting.display_name
@@ -83,16 +90,17 @@ func _create_checkbox(container: Container, setting: Setting) -> void:
 	checkbox.button_pressed = setting.value
 	label_container.add_child(checkbox)
 	checkbox.owner = get_tree().edited_scene_root
-	
+
 	var connector = SettingConnector.new()
 	connector.name = "SettingConnector"
 	connector.setting = setting
 	checkbox.add_child(connector)
 	connector.owner = get_tree().edited_scene_root
+
 	checkbox.toggled.connect(connector.set_setting_value, CONNECT_PERSIST)
-	
-	connector.setting_updated.connect(_set_checkbox_state, CONNECT_PERSIST | CONNECT_APPEND_SOURCE_OBJECT)
-	
+	connector.setting_updated.connect(
+		_set_checkbox_state, CONNECT_PERSIST | CONNECT_APPEND_SOURCE_OBJECT
+	)
 
 
 func _create_spinbox(container: Container, setting: Setting) -> void:
@@ -106,15 +114,17 @@ func _create_spinbox(container: Container, setting: Setting) -> void:
 	spinbox.value = setting.value
 	label_container.add_child(spinbox)
 	spinbox.owner = get_tree().edited_scene_root
-	
+
 	var connector = SettingConnector.new()
 	connector.name = "SettingConnector"
 	connector.setting = setting
 	spinbox.add_child(connector)
 	connector.owner = get_tree().edited_scene_root
-	
+
 	spinbox.value_changed.connect(connector.set_setting_value, CONNECT_PERSIST)
-	connector.setting_updated.connect(_set_spinbox_value, CONNECT_PERSIST | CONNECT_APPEND_SOURCE_OBJECT)
+	connector.setting_updated.connect(
+		_set_spinbox_value, CONNECT_PERSIST | CONNECT_APPEND_SOURCE_OBJECT
+	)
 
 
 func _create_line_entry(container: Container, setting: Setting) -> void:
@@ -125,15 +135,17 @@ func _create_line_entry(container: Container, setting: Setting) -> void:
 	entry.text = setting.value
 	label_container.add_child(entry)
 	entry.owner = get_tree().edited_scene_root
-	
+
 	var connector = SettingConnector.new()
 	connector.name = "SettingConnector"
 	connector.setting = setting
 	entry.add_child(connector)
 	connector.owner = get_tree().edited_scene_root
-	
+
 	entry.text_changed.connect(connector.set_setting_value, CONNECT_PERSIST)
-	connector.setting_updated.connect(_set_entry_text, CONNECT_PERSIST | CONNECT_APPEND_SOURCE_OBJECT)
+	connector.setting_updated.connect(
+		_set_entry_text, CONNECT_PERSIST | CONNECT_APPEND_SOURCE_OBJECT
+	)
 
 
 func _create_error_label(container: Container, setting: Setting) -> void:
@@ -150,8 +162,10 @@ func _create_error_label(container: Container, setting: Setting) -> void:
 func _set_checkbox_state(state: bool, setting_connector: Node) -> void:
 	setting_connector.get_parent().button_pressed = state
 
+
 func _set_spinbox_value(value: float, setting_connector: Node) -> void:
 	setting_connector.get_parent().value = value
+
 
 func _set_entry_text(text: String, setting_connector: Node) -> void:
 	setting_connector.get_parent().text = text

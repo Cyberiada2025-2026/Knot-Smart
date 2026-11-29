@@ -27,13 +27,16 @@ var display_name: String:
 		var name = resource_path.rsplit("/", true, 1)[-1]
 		return name.split(".")[0]
 
+
 func _init() -> void:
 	# Not using `SettingManager.register_setting()` here,
 	# because `@export` variables and `resource_path` are not initialized yet
 	SettingsManager.queue_register_setting(self)
 
+
 func initialize() -> void:
 	_value = _default_value
+
 
 func restore_default() -> void:
 	value = _default_value

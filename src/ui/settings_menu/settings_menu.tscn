@@ -8,7 +8,7 @@
 [ext_resource type="Resource" uid="uid://bubgalsm528sr" path="res://settings/audio/volume_main.tres" id="5_58eej"]
 [ext_resource type="Resource" uid="uid://4prx2q5u1bk3" path="res://settings/debug/test_setting.tres" id="5_tl6ag"]
 [ext_resource type="Resource" uid="uid://ddlejtj42htjt" path="res://settings/debug/random_value.tres" id="7_58eej"]
-[ext_resource type="Resource" uid="uid://p5kfetyiobu8" path="res://settings/debug/dupa.tres" id="8_rnc5y"]
+[ext_resource type="Resource" path="res://settings/debug/dupa.tres" id="8_rnc5y"]
 
 [node name="SettingsMenu" type="Control" unique_id=1349960264 node_paths=PackedStringArray("tab_container")]
 visible = false

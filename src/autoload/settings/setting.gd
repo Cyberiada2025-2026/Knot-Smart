@@ -11,7 +11,6 @@ var default_value: Variant:
 	get:
 		return _default_value
 
-var _value: Variant
 var value: Variant:
 	get:
 		return _value
@@ -26,6 +25,8 @@ var display_name: String:
 		# else: return just the name from resource_path (eg.: "settings/debug/test.tres" -> "test")
 		var name = resource_path.rsplit("/", true, 1)[-1]
 		return name.split(".")[0]
+
+var _value: Variant
 
 
 func _init() -> void:

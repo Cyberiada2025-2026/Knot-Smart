@@ -1,9 +1,9 @@
-## Script to connect to a specific setting from within the editor
-## (not needed when connecting via code)
-
 @tool
-extends Node
 class_name SettingConnector
+extends Node
+
+## Class to connect to a specific setting from within the editor
+## (not needed when connecting via code)
 
 signal setting_updated(new_value: Variant)
 

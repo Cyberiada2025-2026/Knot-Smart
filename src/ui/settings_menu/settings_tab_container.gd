@@ -6,15 +6,19 @@ extends TabContainer
 	"general", "graphics", "audio", "gameplay", "accessibility", "debug"
 ]
 @export_tool_button("Generate settings") var generate = _generate
+@export_tool_button("Remove generated settings") var delete = _remove
 
 
-func _generate() -> void:
+func _remove() -> void:
 	for child in get_children():
 		# new nodes with the same names will be added in the same frame (before these are
 		# actually freed), so we need to rename them, so that the new ones can use these names
-		child.name += "_removed"
-		child.queue_free()
-		
+		if child is ScrollContainer:
+			child.name += "_removed"
+			child.queue_free()
+
+func _generate() -> void:
+	_remove()
 	for group in setting_groups:
 		if not SettingsList.get(group):
 			printerr("Property '", group, "' not found in SettingsList.")

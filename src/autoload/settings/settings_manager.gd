@@ -2,6 +2,7 @@
 extends Node
 
 @export var _settings_file_path: String = "user://settings.cfg"
+@export_tool_button("Open in external program", "ExternalLink") var open = _button_open
 
 var _unregistered_settings: Array[Setting]
 var _settings: Dictionary[String, Setting]
@@ -44,13 +45,16 @@ func save_settings() -> void:
 	var settings_config = ConfigFile.new()
 	for key in _settings:
 		var setting = _settings[key]
+		if setting.value == null:
+			printerr(setting.resource_path, ": saving null values in config files is not supported")
 		settings_config.set_value("Settings", key, setting.value)
 	
 	settings_config.save(_settings_file_path)
 
 
-## Overwrites the user setting file with the contents of default settings.
-## Useful to clean up old user settings that were removed and are no longer in the defaults file.
 func reset_settings() -> void:
 	for setting in _settings.values():
 		setting.restore_default()
+
+func _button_open() -> void:
+	OS.shell_open(ProjectSettings.globalize_path(_settings_file_path))

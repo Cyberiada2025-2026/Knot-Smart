@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Setting" format=3 uid="uid://4prx2q5u1bk3"]
+
+[ext_resource type="Script" uid="uid://dula7mb62nx22" path="res://autoload/settings/setting.gd" id="1_jfa7g"]
+
+[resource]
+script = ExtResource("1_jfa7g")
+_default_value = false
+_display_name = "teeest"
+metadata/_custom_type_script = "uid://dula7mb62nx22"

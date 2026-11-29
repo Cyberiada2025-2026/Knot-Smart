@@ -1,113 +1,120 @@
+@tool
+
 extends TabContainer
 
-@export var setting_keys_to_generate: Array[String]
+@export var setting_groups: Array[String] = [
+	"general", "graphics", "audio", "gameplay", "accessibility", "debug"
+]
+@export_tool_button("Generate settings") var generate = _generate
 
 
-func _ready():
-	_init_tabs()
-	_init_settings()
+func _generate() -> void:
+	for child in get_children():
+		# new nodes with the same names will be added in the same frame (before these are
+		# actually freed), so we need to rename them, so that the new ones can use these names
+		child.name += "_removed"
+		child.queue_free()
+		
+	for group in setting_groups:
+		if not SettingsList.get(group):
+			printerr("Property '", group, "' not found in SettingsList.")
+			continue
+		var new_tab = ScrollContainer.new()
+		new_tab.name = group
+		add_child(new_tab)
+		new_tab.owner = get_tree().edited_scene_root
+		
+		var v_box_container = VBoxContainer.new()
+		v_box_container.name = "SettingsVBoxContainer"
+		new_tab.add_child(v_box_container)
+		v_box_container.owner = get_tree().edited_scene_root
+		_init_settings_tab(v_box_container, group)
 
 
-func _init_tabs():
-	var existing_tab_names = []
-	for tab_idx in range(get_tab_count()):
-		existing_tab_names.append(get_tab_control(tab_idx).name)
-
-	for settings_key in setting_keys_to_generate:
-		if settings_key not in existing_tab_names:
-			var new_tab = ScrollContainer.new()
-			new_tab.name = settings_key
-			add_child(new_tab)
-			new_tab.add_child(VBoxContainer.new())
-
-
-func _init_settings():
-	for tab_idx in range(get_tab_count()):
-		var tab_node = get_tab_control(tab_idx)
-		var key = tab_node.name
-		var setting_paths = DictionaryUtilities.get_all_leaf_paths(Settings.get_value([key]))
-
-		for setting_path in setting_paths:
-			setting_path.insert(0, key)
-			var setting_value = Settings.get_value(setting_path)
-
-			var widget: Control
-			match typeof(setting_value):
-				TYPE_BOOL:
-					widget = _create_checkbox(setting_path, setting_value)
-				TYPE_INT, TYPE_FLOAT:
-					widget = _create_spinbox(setting_path, setting_value)
-				TYPE_STRING:
-					widget = _create_line_entry(setting_path, setting_value)
-				TYPE_ARRAY:
-					widget = _create_array_entry(setting_path, setting_value)
-				_:
-					widget = _create_error_label(setting_path, setting_value)
-
-			# child[0] is a VBoxContainer. We want to add widgets to that, not to ScrollContainer
-			tab_node.get_child(0).add_child(widget)
+func _init_settings_tab(container: Container, group_property_name: String) -> void:
+	var settings_group = SettingsList.get(group_property_name)
+	for property in settings_group.get_property_list():
+		if property.class_name != "Setting": #todo?
+			continue
+		var setting = settings_group.get(property.name)
+		if setting == null:
+			printerr(
+				"Setting ", property.name, " is null. If this setting was just added",
+				" to SettingsList, restarting Godot should help. (I know that's stupid)"
+			)
+		
+		match typeof(setting.value):
+			TYPE_BOOL:
+				_create_checkbox(container, setting)
+			TYPE_INT, TYPE_FLOAT:
+				_create_spinbox(container, setting)
+			TYPE_STRING:
+				_create_line_entry(container, setting)
+			_:
+				printerr(
+					str(setting.resource_path) + ": unsupported type: " + type_string(typeof(setting.value))
+				)
+				_create_error_label(container, setting)
 
 
-func _create_container_with_label(setting_path: Array[String]) -> HBoxContainer:
-	var container = HBoxContainer.new()
+func _create_container_with_label(container: Container, setting: Setting) -> HBoxContainer:
+	var h_box_container = HBoxContainer.new()
+	h_box_container.name = setting.display_name
+	container.add_child(h_box_container)
+	h_box_container.owner = get_tree().edited_scene_root
+	
 	var label = Label.new()
-	label.text = setting_path[-1]
-	container.add_child(label)
-	return container
+	label.name = "SettingLabel"
+	label.text = setting.display_name
+	h_box_container.add_child(label)
+	label.owner = get_tree().edited_scene_root
+	return h_box_container
 
 
-func _create_checkbox(setting_path: Array[String], setting_value: bool) -> Control:
-	var container = _create_container_with_label(setting_path)
+func _create_checkbox(container: Container, setting: Setting) -> void:
+	var label_container = _create_container_with_label(container, setting)
 
 	var checkbox = CheckBox.new()
-	checkbox.button_pressed = setting_value
-	checkbox.toggled.connect(func(new_state: bool): Settings.set_value(setting_path, new_state))
-	container.add_child(checkbox)
-	return container
+	checkbox.name = "SettingCheckbox"
+	checkbox.button_pressed = setting.value
+	checkbox.toggled.connect(func(new_state: bool): setting.value = new_state)
+	label_container.add_child(checkbox)
+	checkbox.owner = get_tree().edited_scene_root
 
 
-func _create_spinbox(setting_path: Array[String], setting_value: float) -> Control:
-	var container = _create_container_with_label(setting_path)
+func _create_spinbox(container: Container, setting: Setting) -> void:
+	var label_container = _create_container_with_label(container, setting)
 
 	var spinbox = SpinBox.new()
+	spinbox.name = "SettingSpinbox"
 	spinbox.allow_greater = true
 	spinbox.allow_lesser = true
 	spinbox.step = 0.5
-	spinbox.value = setting_value
+	spinbox.value = setting.value
 
-	spinbox.value_changed.connect(
-		func(new_value: float): Settings.set_value(setting_path, new_value)
-	)
-	container.add_child(spinbox)
-	return container
+	spinbox.value_changed.connect(func(new_value: float): setting.value = new_value)
+	label_container.add_child(spinbox)
+	spinbox.owner = get_tree().edited_scene_root
 
 
-func _create_line_entry(setting_path: Array[String], setting_value: String) -> Control:
-	var container = _create_container_with_label(setting_path)
+func _create_line_entry(container: Container, setting: Setting) -> void:
+	var label_container = _create_container_with_label(container, setting)
 
 	var entry = LineEdit.new()
-	entry.text = setting_value
+	entry.name = "SettingLineEdit"
+	entry.text = setting.value
 
-	entry.text_changed.connect(func(new_value: String): Settings.set_value(setting_path, new_value))
-	container.add_child(entry)
-	return container
-
-
-func _create_array_entry(setting_path: Array[String], setting_value: Array) -> Control:
-	var container = _create_container_with_label(setting_path)
-
-	var label = Label.new()
-	label.self_modulate = Color.YELLOW
-	label.text = str(setting_value) + " arrays are not supported yet"
-	container.add_child(label)
-	return container
+	entry.text_changed.connect(func(new_value: String): setting.value = new_value)
+	label_container.add_child(entry)
+	entry.owner = get_tree().edited_scene_root
 
 
-func _create_error_label(setting_path: Array[String], setting_value: Variant) -> Control:
-	var container = _create_container_with_label(setting_path)
+func _create_error_label(container: Container, setting: Setting) -> void:
+	var label_container = _create_container_with_label(container, setting)
 
 	var label = Label.new()
+	label.name = "SettingErrorLabel"
 	label.self_modulate = Color.RED
-	label.text = str(setting_value) + " unsupported type: " + type_string(typeof(setting_value))
-	container.add_child(label)
-	return container
+	label.text = str(setting.value) + " unsupported type: " + type_string(typeof(setting.value))
+	label_container.add_child(label)
+	label.owner = get_tree().edited_scene_root

@@ -1,8 +1,30 @@
+@tool
 extends Node
 
-var field_of_view := preload("res://autoload/settings/field_of_view.tres")
-var use_crt_filter := preload("res://autoload/settings/use_crt_filter.tres")
-var debug_settings_random_value := preload("res://autoload/settings/debug_settings_random_value.tres")
 
-func _ready():
-	print("TODO: scan the folder with all the settings and raise a warning if some of them are not here.")
+class _General:
+	pass
+
+class _Graphics:
+	var field_of_view := preload("res://settings/graphics/field_of_view.tres")
+
+class _Audio:
+	var volume_main := preload("res://settings/audio/volume_main.tres")
+
+class _Gameplay:
+	pass
+
+class _Accessibility:
+	var use_crt_filter := preload("res://settings/accessibility/use_crt_filter.tres")
+
+class _Debug:
+	var random_value := preload("res://settings/debug/random_value.tres")
+	var test_setting := preload("res://settings/debug/test_setting.tres")
+
+
+var general := _General.new()
+var graphics := _Graphics.new()
+var audio := _Audio.new()
+var gameplay := _Gameplay.new()
+var accessibility := _Accessibility.new()
+var debug := _Debug.new()

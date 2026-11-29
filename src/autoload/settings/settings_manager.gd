@@ -1,3 +1,4 @@
+@tool
 extends Node
 
 @export var _settings_file_path: String = "user://settings.cfg"

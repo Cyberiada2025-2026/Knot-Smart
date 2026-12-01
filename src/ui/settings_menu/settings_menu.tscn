@@ -6,7 +6,6 @@
 [ext_resource type="Resource" uid="uid://bpiqwwpxhmusu" path="res://settings/accessibility/use_crt_filter.tres" id="4_gjkyi"]
 [ext_resource type="Resource" uid="uid://cihylgslbneyi" path="res://settings/graphics/field_of_view.tres" id="4_rnc5y"]
 [ext_resource type="Resource" uid="uid://bubgalsm528sr" path="res://settings/audio/volume_main.tres" id="5_58eej"]
-[ext_resource type="Resource" uid="uid://4prx2q5u1bk3" path="res://settings/debug/test_setting.tres" id="5_tl6ag"]
 [ext_resource type="Resource" uid="uid://ddlejtj42htjt" path="res://settings/debug/random_value.tres" id="7_58eej"]
 
 [node name="SettingsMenu" type="Control" unique_id=1349960264 node_paths=PackedStringArray("tab_container")]
@@ -178,20 +177,6 @@ allow_lesser = true
 script = ExtResource("3_p8urx")
 setting = ExtResource("7_58eej")
 
-[node name="teeest" type="HBoxContainer" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer" unique_id=468558367]
-layout_mode = 2
-
-[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/teeest" unique_id=564156197]
-layout_mode = 2
-text = "teeest"
-
-[node name="SettingCheckbox" type="CheckBox" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/teeest" unique_id=865529987]
-layout_mode = 2
-
-[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/teeest/SettingCheckbox" unique_id=1103981854]
-script = ExtResource("3_p8urx")
-setting = ExtResource("5_tl6ag")
-
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Reset" to="." method="_on_reset_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Save" to="." method="_on_save_pressed"]
@@ -204,5 +189,3 @@ setting = ExtResource("5_tl6ag")
 [connection signal="setting_updated" from="VBoxContainer/SettingsGenerator/Accessibility/SettingsVBoxContainer/use_crt_filter/SettingCheckbox/SettingConnector" to="VBoxContainer/SettingsGenerator" method="_set_checkbox_state" flags=18]
 [connection signal="value_changed" from="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/random_value/SettingSpinbox" to="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/random_value/SettingSpinbox/SettingConnector" method="set_setting_value"]
 [connection signal="setting_updated" from="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/random_value/SettingSpinbox/SettingConnector" to="VBoxContainer/SettingsGenerator" method="_set_spinbox_value" flags=18]
-[connection signal="toggled" from="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/teeest/SettingCheckbox" to="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/teeest/SettingCheckbox/SettingConnector" method="set_setting_value"]
-[connection signal="setting_updated" from="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/teeest/SettingCheckbox/SettingConnector" to="VBoxContainer/SettingsGenerator" method="_set_checkbox_state" flags=18]

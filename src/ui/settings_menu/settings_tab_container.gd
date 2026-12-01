@@ -2,16 +2,54 @@
 
 extends TabContainer
 
-@export var setting_groups: Array[String] = [
-	"general", "graphics", "audio", "gameplay", "accessibility", "debug"
-]
 @export_tool_button("Generate settings") var generate = _generate
 @export_tool_button("Remove generated settings") var delete = _remove
+
+@export_group("Setting categories")
+
+# this is actually a Dictionary[String, Nil] (a.k.a. a set)
+var setting_categories_set: Dictionary = {}
+
+
+func _get_property_list() -> Array[Dictionary]:
+	if not Engine.is_editor_hint():
+		return []
+	
+	var properties: Array[Dictionary] = []
+	
+	var available_categories = []
+	for category in SettingsList.setting_categories:
+		available_categories.append(category)
+
+	for category in available_categories:
+		properties.append({
+			"name": category,
+			"type": TYPE_BOOL,
+			"usage": PROPERTY_USAGE_EDITOR,
+		})
+
+	return properties
+
+
+func _get(property: StringName) -> Variant:
+	if property in SettingsList.setting_categories:
+		return setting_categories_set.has(property)
+	return null
+
+
+func _set(property: StringName, value: Variant) -> bool:
+	if property in SettingsList.setting_categories:
+		if value == true:
+			setting_categories_set[property] = null
+		else:
+			setting_categories_set.erase(property)
+		return true
+	return false
 
 
 func _remove() -> void:
 	for child in get_children():
-		# new nodes with the same names will be added in the same frame (before these are
+		# new nodes with the same names may be added in the same frame (before these are
 		# actually freed), so we need to rename them, so that the new ones can use these names
 		if child is ScrollContainer:
 			child.name += "_removed"
@@ -20,12 +58,9 @@ func _remove() -> void:
 
 func _generate() -> void:
 	_remove()
-	for group in setting_groups:
-		if not SettingsList.get(group):
-			printerr("Property '", group, "' not found in SettingsList.")
-			continue
+	for category in setting_categories_set:
 		var new_tab = ScrollContainer.new()
-		new_tab.name = group
+		new_tab.name = category
 		add_child(new_tab)
 		new_tab.owner = get_tree().edited_scene_root
 
@@ -33,15 +68,15 @@ func _generate() -> void:
 		v_box_container.name = "SettingsVBoxContainer"
 		new_tab.add_child(v_box_container)
 		v_box_container.owner = get_tree().edited_scene_root
-		_init_settings_tab(v_box_container, group)
+		_init_settings_tab(v_box_container, category)
 
 
-func _init_settings_tab(container: Container, group_property_name: String) -> void:
-	var settings_group = SettingsList.get(group_property_name)
-	for property in settings_group.get_property_list():
-		if property.class_name != "Setting":  #todo?
+func _init_settings_tab(container: Container, category_name: String) -> void:
+	var settings_category = SettingsList.setting_categories[category_name]
+	for property in settings_category.get_property_list():
+		if property.class_name != "Setting":
 			continue
-		var setting = settings_group.get(property.name)
+		var setting = settings_category.get(property.name)
 		if setting == null:
 			printerr(
 				"Setting ",

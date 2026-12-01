@@ -33,3 +33,15 @@ var audio := _Audio.new()
 var gameplay := _Gameplay.new()
 var accessibility := _Accessibility.new()
 var debug := _Debug.new()
+
+## Categories from the returned dict will be shown in the custom inspector of the settings generator
+var setting_categories:
+	get:
+		return {
+			"General": general,
+			"Graphics": graphics,
+			"Audio": audio,
+			"Gameplay": gameplay,
+			"Accessibility": accessibility,
+			"Debug": debug,
+		}

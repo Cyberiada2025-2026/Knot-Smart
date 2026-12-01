@@ -35,12 +35,6 @@ func _unhandled_input(event):
 				unpause_game()
 			get_viewport().set_input_as_handled()
 
-		elif event.is_action("show_debug_menu"):
-			if not get_tree().paused:
-				pause_game()
-			settings_menu.show()
-			settings_menu.switch_to_tab(-1)
-
 
 func _on_return_button_pressed() -> void:
 	unpause_game()

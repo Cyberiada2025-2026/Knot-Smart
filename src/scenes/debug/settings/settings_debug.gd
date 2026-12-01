@@ -47,7 +47,7 @@ func _on_spawn_pressed() -> void:
 	add_child(active_sprite)
 
 	SettingsList.debug.random_value.updated.connect(active_sprite.update_label)
-	active_sprite.update_label(SettingsList.debug.debug_settings_random_value.value)
+	active_sprite.update_label(SettingsList.debug.random_value.value)
 
 
 func _on_remove_from_tree_pressed() -> void:

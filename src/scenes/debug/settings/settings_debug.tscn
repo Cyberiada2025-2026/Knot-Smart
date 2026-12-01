@@ -21,7 +21,7 @@ layout_mode = 2
 [node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/HBoxContainer" unique_id=1503920488]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 8
-text = "value of setting \"debug scenes/settings_debug/random value\" ="
+text = "value of setting \"settings/debug/random_value.tres\" ="
 fit_content = true
 autowrap_mode = 0
 

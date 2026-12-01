@@ -2,8 +2,8 @@
 
 extends TabContainer
 
-@export_tool_button("Generate settings") var generate = _generate
-@export_tool_button("Remove generated settings") var delete = _remove
+@export_tool_button("Regenerate settings", "ToolAddNode") var generate = _generate
+@export_tool_button("Remove all settings", "Remove") var delete = _remove
 
 @export_group("Setting categories")
 

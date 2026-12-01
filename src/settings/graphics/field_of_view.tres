@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Setting" format=3 uid="uid://cihylgslbneyi"]
+
+[ext_resource type="Script" uid="uid://dula7mb62nx22" path="res://shared/settings/setting.gd" id="1_axmfi"]
+
+[resource]
+script = ExtResource("1_axmfi")
+_default_value = 90.0
+metadata/_custom_type_script = "uid://dula7mb62nx22"

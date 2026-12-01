@@ -24,7 +24,6 @@ class _Accessibility:
 
 class _Debug:
 	var random_value := preload("res://settings/debug/random_value.tres")
-	var test_setting := preload("res://settings/debug/test_setting.tres")
 
 
 var general := _General.new()

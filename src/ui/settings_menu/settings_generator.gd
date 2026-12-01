@@ -14,9 +14,9 @@ var setting_categories_set: Dictionary = {}
 func _get_property_list() -> Array[Dictionary]:
 	if not Engine.is_editor_hint():
 		return []
-	
+
 	var properties: Array[Dictionary] = []
-	
+
 	var available_categories = []
 	for category in SettingsList.setting_categories:
 		available_categories.append(category)

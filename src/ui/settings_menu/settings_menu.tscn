@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8xvxdpjocca2" path="res://ui/settings_menu/settings_menu.gd" id="1_cobfr"]
 [ext_resource type="Script" uid="uid://co17mdjwbjv1q" path="res://ui/settings_menu/settings_generator.gd" id="2_rnc5y"]
-[ext_resource type="Script" uid="uid://c8bvmoi55uhoe" path="res://autoload/settings/setting_connector.gd" id="3_p8urx"]
+[ext_resource type="Script" uid="uid://c8bvmoi55uhoe" path="res://shared/settings/setting_connector.gd" id="3_p8urx"]
 [ext_resource type="Resource" uid="uid://bpiqwwpxhmusu" path="res://settings/accessibility/use_crt_filter.tres" id="4_gjkyi"]
 [ext_resource type="Resource" uid="uid://cihylgslbneyi" path="res://settings/graphics/field_of_view.tres" id="4_rnc5y"]
 [ext_resource type="Resource" uid="uid://bubgalsm528sr" path="res://settings/audio/volume_main.tres" id="5_58eej"]

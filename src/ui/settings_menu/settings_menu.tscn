@@ -63,117 +63,119 @@ theme_override_font_sizes/font_size = 7
 current_tab = 0
 script = ExtResource("2_rnc5y")
 
-[node name="General" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=259104424]
+[node name="General" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=1822931645]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/General" unique_id=2122011462]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/General" unique_id=1953652349]
 layout_mode = 2
 
-[node name="Graphics" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=191297269]
+[node name="Graphics" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=82450219]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/Graphics" unique_id=1517896900]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/Graphics" unique_id=509275679]
 layout_mode = 2
 
-[node name="field_of_view" type="HBoxContainer" parent="VBoxContainer/SettingsGenerator/Graphics/SettingsVBoxContainer" unique_id=1129772306]
+[node name="field_of_view" type="HBoxContainer" parent="VBoxContainer/SettingsGenerator/Graphics/SettingsVBoxContainer" unique_id=910931221]
 layout_mode = 2
 
-[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsGenerator/Graphics/SettingsVBoxContainer/field_of_view" unique_id=962797656]
+[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsGenerator/Graphics/SettingsVBoxContainer/field_of_view" unique_id=835171153]
 layout_mode = 2
 text = "field_of_view"
 
-[node name="SettingSpinbox" type="SpinBox" parent="VBoxContainer/SettingsGenerator/Graphics/SettingsVBoxContainer/field_of_view" unique_id=963317541]
+[node name="SettingSpinbox" type="SpinBox" parent="VBoxContainer/SettingsGenerator/Graphics/SettingsVBoxContainer/field_of_view" unique_id=1141966398]
 layout_mode = 2
-step = 0.5
+step = 0.0
 value = 90.0
 allow_greater = true
 allow_lesser = true
+custom_arrow_step = 0.5
 
-[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsGenerator/Graphics/SettingsVBoxContainer/field_of_view/SettingSpinbox" unique_id=1286845186]
+[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsGenerator/Graphics/SettingsVBoxContainer/field_of_view/SettingSpinbox" unique_id=283291490]
 script = ExtResource("3_p8urx")
 setting = ExtResource("4_rnc5y")
 
-[node name="Audio" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=2080034748]
+[node name="Audio" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=1651522436]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/Audio" unique_id=2084236643]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/Audio" unique_id=4740817]
 layout_mode = 2
 
-[node name="volume_main" type="HBoxContainer" parent="VBoxContainer/SettingsGenerator/Audio/SettingsVBoxContainer" unique_id=408711866]
+[node name="volume_main" type="HBoxContainer" parent="VBoxContainer/SettingsGenerator/Audio/SettingsVBoxContainer" unique_id=747490498]
 layout_mode = 2
 
-[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsGenerator/Audio/SettingsVBoxContainer/volume_main" unique_id=437363064]
+[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsGenerator/Audio/SettingsVBoxContainer/volume_main" unique_id=1422918168]
 layout_mode = 2
 text = "volume_main"
 
-[node name="SettingSpinbox" type="SpinBox" parent="VBoxContainer/SettingsGenerator/Audio/SettingsVBoxContainer/volume_main" unique_id=1926865353]
+[node name="SettingSpinbox" type="SpinBox" parent="VBoxContainer/SettingsGenerator/Audio/SettingsVBoxContainer/volume_main" unique_id=1960987068]
 layout_mode = 2
-step = 0.5
+step = 0.0
 allow_greater = true
 allow_lesser = true
+custom_arrow_step = 0.5
 
-[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsGenerator/Audio/SettingsVBoxContainer/volume_main/SettingSpinbox" unique_id=1100459174]
+[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsGenerator/Audio/SettingsVBoxContainer/volume_main/SettingSpinbox" unique_id=1597519394]
 script = ExtResource("3_p8urx")
 setting = ExtResource("5_58eej")
 
-[node name="Gameplay" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=2027705333]
+[node name="Gameplay" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=554135644]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/Gameplay" unique_id=576690462]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/Gameplay" unique_id=948304865]
 layout_mode = 2
 
-[node name="Accessibility" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=602461846]
+[node name="Accessibility" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=111669124]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 4
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/Accessibility" unique_id=1307935292]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/Accessibility" unique_id=1647194588]
 layout_mode = 2
 
-[node name="use_crt_filter" type="HBoxContainer" parent="VBoxContainer/SettingsGenerator/Accessibility/SettingsVBoxContainer" unique_id=390817583]
+[node name="use_crt_filter" type="HBoxContainer" parent="VBoxContainer/SettingsGenerator/Accessibility/SettingsVBoxContainer" unique_id=2052673405]
 layout_mode = 2
 
-[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsGenerator/Accessibility/SettingsVBoxContainer/use_crt_filter" unique_id=494213283]
+[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsGenerator/Accessibility/SettingsVBoxContainer/use_crt_filter" unique_id=207466340]
 layout_mode = 2
 text = "use_crt_filter"
 
-[node name="SettingCheckbox" type="CheckBox" parent="VBoxContainer/SettingsGenerator/Accessibility/SettingsVBoxContainer/use_crt_filter" unique_id=125450059]
+[node name="SettingCheckbox" type="CheckBox" parent="VBoxContainer/SettingsGenerator/Accessibility/SettingsVBoxContainer/use_crt_filter" unique_id=1427615148]
 layout_mode = 2
-button_pressed = true
 
-[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsGenerator/Accessibility/SettingsVBoxContainer/use_crt_filter/SettingCheckbox" unique_id=1552116845]
+[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsGenerator/Accessibility/SettingsVBoxContainer/use_crt_filter/SettingCheckbox" unique_id=243561976]
 script = ExtResource("3_p8urx")
 setting = ExtResource("4_gjkyi")
 
-[node name="Debug" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=809556809]
+[node name="Debug" type="ScrollContainer" parent="VBoxContainer/SettingsGenerator" unique_id=1816728030]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 5
 
-[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/Debug" unique_id=686983076]
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="VBoxContainer/SettingsGenerator/Debug" unique_id=691190813]
 layout_mode = 2
 
-[node name="random_value" type="HBoxContainer" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer" unique_id=2073618100]
+[node name="random_value" type="HBoxContainer" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer" unique_id=1369139806]
 layout_mode = 2
 
-[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/random_value" unique_id=153029509]
+[node name="SettingLabel" type="Label" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/random_value" unique_id=1021911371]
 layout_mode = 2
 text = "random_value"
 
-[node name="SettingSpinbox" type="SpinBox" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/random_value" unique_id=1027878708]
+[node name="SettingSpinbox" type="SpinBox" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/random_value" unique_id=1872101342]
 layout_mode = 2
-step = 0.5
+step = 0.0
 allow_greater = true
 allow_lesser = true
+custom_arrow_step = 0.5
 
-[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/random_value/SettingSpinbox" unique_id=225200337]
+[node name="SettingConnector" type="Node" parent="VBoxContainer/SettingsGenerator/Debug/SettingsVBoxContainer/random_value/SettingSpinbox" unique_id=462069332]
 script = ExtResource("3_p8urx")
 setting = ExtResource("7_58eej")
 

@@ -145,7 +145,8 @@ func _create_spinbox(container: Container, setting: Setting) -> void:
 	spinbox.name = "SettingSpinbox"
 	spinbox.allow_greater = true
 	spinbox.allow_lesser = true
-	spinbox.step = 0.5
+	spinbox.custom_arrow_step = 0.5
+	spinbox.step = 0
 	spinbox.value = setting.value
 	label_container.add_child(spinbox)
 	spinbox.owner = get_tree().edited_scene_root

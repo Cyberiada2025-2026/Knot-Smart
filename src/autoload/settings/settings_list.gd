@@ -7,11 +7,11 @@ class _General:
 
 
 class _Graphics:
-	var field_of_view := preload("res://settings/graphics/field_of_view.tres")
+	var field_of_view := preload("res://settings/graphics/field_of_view_setting.tres")
 
 
 class _Audio:
-	var volume_main := preload("res://settings/audio/volume_main.tres")
+	var volume_main := preload("res://settings/audio/volume_main_setting.tres")
 
 
 class _Gameplay:
@@ -19,11 +19,11 @@ class _Gameplay:
 
 
 class _Accessibility:
-	var use_crt_filter := preload("res://settings/accessibility/use_crt_filter.tres")
+	var use_crt_filter := preload("res://settings/accessibility/use_crt_filter_setting.tres")
 
 
 class _Debug:
-	var random_value := preload("res://settings/debug/random_value.tres")
+	var random_value := preload("res://settings/debug/random_value_setting.tres")
 
 
 var general := _General.new()

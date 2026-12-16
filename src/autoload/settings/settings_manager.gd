@@ -13,8 +13,10 @@ func _ready() -> void:
 
 	if FileAccess.file_exists(_settings_file_path):
 		load_settings()
-	else:
-		save_settings()
+
+	# save settings immediately after loading to make sure all registered settings are present in
+	# the file, and to remove all unused setting keys (required when removing or renaming settings)
+	save_settings()
 
 
 func queue_register_setting(setting: Setting) -> void:

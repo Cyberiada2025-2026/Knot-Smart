@@ -1,6 +1,7 @@
 @tool
 extends Node
 
+## See docs for details on how to create and use settings
 
 class _General:
 	pass

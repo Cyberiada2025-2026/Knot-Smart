@@ -2,6 +2,8 @@
 class_name Setting
 extends Resource
 
+## See docs for details on how to create and use settings
+
 signal updated(value: Variant)
 
 @export var _default_value: Variant

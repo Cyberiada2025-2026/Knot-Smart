@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_bmbiw")
 _default_value = true
+_display_name = "Use CRT Filter"
 metadata/_custom_type_script = "uid://dula7mb62nx22"

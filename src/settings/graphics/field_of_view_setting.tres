@@ -4,5 +4,6 @@
 
 [resource]
 script = ExtResource("1_axmfi")
-_default_value = 90.0
+_default_value = 75.0
+_display_name = "Field of View"
 metadata/_custom_type_script = "uid://dula7mb62nx22"

@@ -11,7 +11,7 @@ class _Graphics:
 
 
 class _Audio:
-	var volume_main := preload("res://settings/audio/volume_main_setting.tres")
+	pass
 
 
 class _Gameplay:

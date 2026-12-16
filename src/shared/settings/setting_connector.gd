@@ -8,10 +8,13 @@ extends Node
 signal setting_updated(new_value: Variant)
 
 @export var setting: Setting
+@export var emit_signal_during_ready: bool = true
 
 
 func _ready() -> void:
 	setting.updated.connect(setting_updated.emit)
+	if emit_signal_during_ready:
+		setting_updated.emit(setting.value)
 
 
 func set_setting_value(new_value: Variant) -> void:

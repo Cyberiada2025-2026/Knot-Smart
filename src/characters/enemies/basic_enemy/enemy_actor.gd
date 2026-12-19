@@ -4,7 +4,7 @@ extends CharacterBody3D
 @export var speed := 5.0
 @export var idle_wander_distance := 20
 @export var push_force: float = 1.0
-@export var default_search_distance: float = 10.0
+@export_range(0.0, 100.0, 0.1) var search_distance: float = 5.0
 
 var can_move := false
 var world: World3D
@@ -33,11 +33,11 @@ func set_random_nav_target_near(point_position: Vector3) -> void:
 	)
 
 
-func is_group_member_nearby(group_name: StringName, desired_dist: float) -> bool:
+func is_group_member_nearby(group_name: StringName) -> bool:
 	var nodes = get_tree().get_nodes_in_group(group_name)
 	for node in nodes:
 		var dist := global_position.distance_to(node.global_position)
-		if dist < desired_dist:
+		if dist < search_distance:
 			return true
 	return false
 

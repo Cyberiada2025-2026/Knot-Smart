@@ -33,14 +33,13 @@ func _on_load_settings_pressed() -> void:
 
 
 func _on_reset_settings_pressed() -> void:
-	print("Reset settings!")
+	print("Reset to default settings!")
 	SettingsManager.reset_settings()
 
 
 func _on_spawn_pressed() -> void:
 	print("Spawn!")
 	if active_sprite:
-		printerr("Cannot spawn - an active sprite already exists.")
 		return
 
 	active_sprite = load("res://scenes/debug/settings/settings_debug_sprite.tscn").instantiate()
@@ -50,28 +49,7 @@ func _on_spawn_pressed() -> void:
 	active_sprite.update_label(SettingsList.debug.random_value.value)
 
 
-func _on_remove_from_tree_pressed() -> void:
-	print("Remove from tree!")
-	if not active_sprite or active_sprite.get_parent() == null:
-		printerr("Cannot remove from tree - sprite does not exist or is already removed from tree.")
-		return
-
-	remove_child(active_sprite)
-
-
-func _on_add_to_tree_pressed() -> void:
-	print("Add to tree!")
-	if not active_sprite or active_sprite.get_parent() == self:
-		printerr("Cannot add to tree - sprite does not exist or is already in tree.")
-		return
-
-	add_child(active_sprite)
-
-
 func _on_destroy_pressed() -> void:
 	print("Destroy!")
-	if not active_sprite:
-		printerr("Cannot destroy - sprite does not exist.")
-		return
-
-	active_sprite.queue_free()
+	if active_sprite:
+		active_sprite.queue_free()

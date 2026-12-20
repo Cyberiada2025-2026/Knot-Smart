@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://buwak6e6hs7bh" path="res://autoload/settings/settings_manager.gd" id="1_ti7xr"]
 [ext_resource type="Script" uid="uid://cvkb8skq6gt56" path="res://autoload/settings/settings_list_codegen.gd" id="2_6klap"]
-[ext_resource type="Script" uid="uid://bgo0xleuljupg" path="res://autoload/settings/setting_category.gd" id="3_0d3d8"]
+[ext_resource type="Script" uid="uid://bgo0xleuljupg" path="res://shared/settings/setting_category.gd" id="3_0d3d8"]
 [ext_resource type="Script" uid="uid://dula7mb62nx22" path="res://shared/settings/setting.gd" id="3_ehfkc"]
 
 [node name="SettingsManager" type="Node" unique_id=32478117]

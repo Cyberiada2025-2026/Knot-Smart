@@ -36,19 +36,23 @@ layout_mode = 2
 
 [node name="Back" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=228020812]
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "back"
-
-[node name="Reset" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1926710249]
-layout_mode = 2
-text = "reset"
 
 [node name="Save" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1799831874]
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "save"
 
-[node name="Default" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=149717997]
+[node name="Cancel changes" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1926710249]
 layout_mode = 2
-text = "default"
+theme_override_font_sizes/font_size = 12
+text = "cancel changes"
+
+[node name="Restore defaults" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=149717997]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "restore defaults"
 
 [node name="SettingsGenerator" type="TabContainer" parent="VBoxContainer" unique_id=892049190]
 layout_mode = 2
@@ -158,9 +162,9 @@ script = ExtResource("3_p8urx")
 setting_path = "/root/SettingsManager/Settings/Debug/RandomValue"
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Reset" to="." method="_on_reset_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Save" to="." method="_on_save_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Default" to="." method="_on_default_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Cancel changes" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Restore defaults" to="." method="_on_default_pressed"]
 [connection signal="value_changed" from="VBoxContainer/SettingsGenerator/Graphics/SettingsVBoxContainer/FieldOfView/SettingSpinbox" to="VBoxContainer/SettingsGenerator/Graphics/SettingsVBoxContainer/FieldOfView/SettingSpinbox/SettingConnector" method="set_setting_value"]
 [connection signal="setting_updated" from="VBoxContainer/SettingsGenerator/Graphics/SettingsVBoxContainer/FieldOfView/SettingSpinbox/SettingConnector" to="VBoxContainer/SettingsGenerator" method="_set_spinbox_value" flags=18]
 [connection signal="toggled" from="VBoxContainer/SettingsGenerator/Accessibility/SettingsVBoxContainer/UseCrtFilter/SettingCheckbox" to="VBoxContainer/SettingsGenerator/Accessibility/SettingsVBoxContainer/UseCrtFilter/SettingCheckbox/SettingConnector" method="set_setting_value"]

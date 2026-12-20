@@ -21,7 +21,7 @@ func _remove() -> void:
 		# new nodes with the same names may be added in the same frame (before these are
 		# actually freed), so we need to rename them, so that the new ones can use these names
 		if child is ScrollContainer:
-			child.name += "_removed"
+			remove_child(child)
 			child.queue_free()
 
 

@@ -6,9 +6,11 @@ extends Node
 # To add a new Setting, create a Setting child node in SettingsManager/Settings/(category)/
 #     and regenerate this file.
 
+
 # Display name: ''
 class _General:
 	pass
+
 
 # Display name: ''
 class _Graphics:
@@ -16,13 +18,16 @@ class _Graphics:
 	# Default value: 75.0
 	var field_of_view := "Graphics/FieldOfView"
 
+
 # Display name: ''
 class _Audio:
 	pass
 
+
 # Display name: ''
 class _Gameplay:
 	pass
+
 
 # Display name: ''
 class _Accessibility:
@@ -30,11 +35,13 @@ class _Accessibility:
 	# Default value: true
 	var use_crt_filter := "Accessibility/UseCrtFilter"
 
+
 # Display name: ''
 class _Debug:
 	# Display name: ''
 	# Default value: 0.0
 	var random_value := "Debug/RandomValue"
+
 
 var general := _General.new()
 var graphics := _Graphics.new()

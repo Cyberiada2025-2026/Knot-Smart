@@ -1,14 +1,13 @@
 @tool
 extends Node
 
-
-@export_tool_button("Update SettingsList and SettingsManager", "Script") var generate_script = _button_generate_script
+@export_tool_button("Update SettingsList and SettingsManager", "Script") var gen = _button_generate
 
 
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		return
-	
+
 	for category in get_children():
 		category.internal_state_changed.connect(_on_category_internal_state_changed)
 	child_entered_tree.connect(_on_child_entered_tree)
@@ -40,14 +39,18 @@ func _get_configuration_warnings():
 	file.close()
 	if old_content != _get_settings_list_code_string():
 		warnings.append(
-			"SettingsList and/or the main instance of SettingsManager autoload is not up-to-date.\n"
-			+ "Please update SettingsList and SettingsManager (i.e. press the button in this node)."
+			(
+				"SettingsList and/or the main instance of SettingsManager autoload"
+				+ "is not up-to-date.\n"
+				+ "Please update SettingsList and SettingsManager"
+				+ "(i.e. press the button in this node)."
+			)
 		)
 
 	return warnings
 
 
-func _button_generate_script() -> void:
+func _button_generate() -> void:
 	regenerate_settings_list()
 	update_configuration_warnings()
 
@@ -86,6 +89,7 @@ extends Node
 # To add a new Setting, create a Setting child node in SettingsManager/Settings/(category)/
 #     and regenerate this file.
 
+
 """
 
 
@@ -100,11 +104,18 @@ func _get_category_class_string(category: Node) -> String:
 			ret += "	# Display name: '" + setting._display_name + "'\n"
 			ret += "	# Default value: " + str(setting.default_value) + "\n"
 			ret += "	var " + StringUtilities.node_name_to_snake_case(setting.name) + " := "
-			ret += "\"" + category.name + "/" + setting.name + "\""
+			ret += '"' + category.name + "/" + setting.name + '"'
 			ret += "\n"
+	ret += "\n\n"
 
-	return ret + "\n"
+	return ret
 
 
 func _get_category_instance_string(category: Node) -> String:
-	return "var " + StringUtilities.node_name_to_snake_case(category.name) + " := _" + category.name + ".new()\n"
+	return (
+		"var "
+		+ StringUtilities.node_name_to_snake_case(category.name)
+		+ " := _"
+		+ category.name
+		+ ".new()\n"
+	)

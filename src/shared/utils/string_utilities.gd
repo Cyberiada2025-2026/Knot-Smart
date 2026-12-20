@@ -1,5 +1,6 @@
 class_name StringUtilities
 
+
 static func node_name_to_snake_case(text: String) -> String:
 	var ret := ""
 

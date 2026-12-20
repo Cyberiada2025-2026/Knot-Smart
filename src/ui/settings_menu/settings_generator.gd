@@ -2,7 +2,6 @@
 
 extends TabContainer
 
-
 ## Regenerate the settings menu when starting the game.
 ## Uncheck this if you want to preserve custom changes to the settings menu
 @export var generate_on_start: bool = true
@@ -52,9 +51,9 @@ func _init_settings_tab(container: Container, category: Node) -> void:
 			_:
 				printerr(
 					(
-						"Setting: \""
+						'Setting: "'
 						+ setting.name
-						+ "\" ("
+						+ '" ('
 						+ str(setting.get_path())
 						+ "): unsupported type: "
 						+ type_string(typeof(setting.value))

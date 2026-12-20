@@ -2,7 +2,9 @@ extends CanvasItem
 
 
 func _ready():
-	SettingsManager.get_setting(SettingsList.accessibility.use_crt_filter).updated.connect(_toggle_crt)
+	SettingsManager.get_setting(SettingsList.accessibility.use_crt_filter).updated.connect(
+		_toggle_crt
+	)
 	_toggle_crt(SettingsManager.get_setting(SettingsList.accessibility.use_crt_filter).value)
 
 

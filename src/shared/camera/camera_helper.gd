@@ -8,6 +8,7 @@ extends Camera3D
 
 var reference: Node3D
 
+
 func _ready():
 	SettingsManager.get_setting(SettingsList.graphics.field_of_view).updated.connect(_update_fov)
 	_update_fov(SettingsManager.get_setting(SettingsList.graphics.field_of_view).value)

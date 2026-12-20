@@ -3,11 +3,10 @@ extends Node
 
 ## See docs for details on how to create and use settings
 
-
-@onready var settings: Node = $Settings
-
 @export var _settings_file_path: String = "user://settings.cfg"
 @export_tool_button("Open in external program", "ExternalLink") var open = _button_open
+
+@onready var settings: Node = $Settings
 
 
 func _ready() -> void:
@@ -36,7 +35,9 @@ func save_settings() -> void:
 	for category in settings.get_children():
 		for setting in category.get_children():
 			if setting.value == null:
-				printerr(setting.resource_path, ": saving null values in config files is not supported")
+				printerr(
+					setting.resource_path, ": saving null values in config files is not supported"
+				)
 			settings_config.set_value(category.name, setting.name, setting.value)
 
 	settings_config.save(_settings_file_path)

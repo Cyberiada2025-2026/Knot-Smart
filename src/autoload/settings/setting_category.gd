@@ -1,9 +1,8 @@
 @tool
-class_name  SettingCategory
+class_name SettingCategory
 extends Node
 
 signal internal_state_changed
-
 
 @export var _display_name: String:
 	set(new_value):

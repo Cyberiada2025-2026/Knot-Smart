@@ -1,8 +1,6 @@
 @tool
 extends Node
 
-## See docs for details on how to create and use settings
-
 @export var _settings_file_path: String = "user://settings.cfg"
 @export_tool_button("Open in external program", "ExternalLink") var open = _button_open
 

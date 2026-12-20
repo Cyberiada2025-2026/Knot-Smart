@@ -2,8 +2,6 @@
 class_name Setting
 extends Node
 
-## See docs for details on how to create and use settings
-
 signal updated(value: Variant)
 signal internal_state_changed
 

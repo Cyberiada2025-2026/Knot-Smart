@@ -24,7 +24,7 @@ func load_settings() -> void:
 
 	for category in settings.get_children():
 		for setting in category.get_children():
-			if settings_config.has_section_key(category.name, settings.name):
+			if settings_config.has_section_key(category.name, setting.name):
 				setting.value = settings_config.get_value(category.name, setting.name)
 
 

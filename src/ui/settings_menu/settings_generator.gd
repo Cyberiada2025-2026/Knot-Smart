@@ -129,7 +129,7 @@ func _create_line_entry(container: Container, setting: Setting) -> void:
 	entry.name = "SettingLineEdit"
 	entry.text = setting.value
 	entry.expand_to_text_length = true
-	
+
 	label_container.add_child(entry)
 	entry.owner = get_tree().edited_scene_root
 
@@ -140,9 +140,7 @@ func _create_line_entry(container: Container, setting: Setting) -> void:
 	connector.owner = get_tree().edited_scene_root
 
 	entry.text_submitted.connect(connector.set_setting_value, CONNECT_PERSIST)
-	entry.focus_exited.connect(
-		func(): connector.set_setting_value(entry.text), CONNECT_PERSIST
-	)
+	entry.focus_exited.connect(func(): connector.set_setting_value(entry.text), CONNECT_PERSIST)
 	connector.setting_updated.connect(
 		_set_entry_text, CONNECT_PERSIST | CONNECT_APPEND_SOURCE_OBJECT
 	)

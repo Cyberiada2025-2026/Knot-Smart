@@ -1,6 +1,51 @@
 [gd_scene format=3 uid="uid://cdqhi14sglas4"]
 
 [ext_resource type="Script" uid="uid://buwak6e6hs7bh" path="res://autoload/settings/settings_manager.gd" id="1_ti7xr"]
+[ext_resource type="Script" uid="uid://cvkb8skq6gt56" path="res://autoload/settings/settings_list_codegen.gd" id="2_6klap"]
+[ext_resource type="Script" uid="uid://bgo0xleuljupg" path="res://autoload/settings/setting_category.gd" id="3_0d3d8"]
+[ext_resource type="Script" uid="uid://dula7mb62nx22" path="res://shared/settings/setting.gd" id="3_ehfkc"]
 
 [node name="SettingsManager" type="Node" unique_id=32478117]
 script = ExtResource("1_ti7xr")
+
+[node name="Settings" type="Node" parent="." unique_id=612756454]
+script = ExtResource("2_6klap")
+
+[node name="General" type="Node" parent="Settings" unique_id=3641227]
+script = ExtResource("3_0d3d8")
+metadata/_custom_type_script = "uid://bgo0xleuljupg"
+
+[node name="Graphics" type="Node" parent="Settings" unique_id=703608620]
+script = ExtResource("3_0d3d8")
+metadata/_custom_type_script = "uid://bgo0xleuljupg"
+
+[node name="FieldOfView" type="Node" parent="Settings/Graphics" unique_id=596421917]
+script = ExtResource("3_ehfkc")
+_default_value = 75.0
+metadata/_custom_type_script = "uid://dula7mb62nx22"
+
+[node name="Audio" type="Node" parent="Settings" unique_id=286787185]
+script = ExtResource("3_0d3d8")
+metadata/_custom_type_script = "uid://bgo0xleuljupg"
+
+[node name="Gameplay" type="Node" parent="Settings" unique_id=1694828425]
+script = ExtResource("3_0d3d8")
+metadata/_custom_type_script = "uid://bgo0xleuljupg"
+
+[node name="Accessibility" type="Node" parent="Settings" unique_id=365716307]
+script = ExtResource("3_0d3d8")
+metadata/_custom_type_script = "uid://bgo0xleuljupg"
+
+[node name="UseCrtFilter" type="Node" parent="Settings/Accessibility" unique_id=604193535]
+script = ExtResource("3_ehfkc")
+_default_value = true
+metadata/_custom_type_script = "uid://dula7mb62nx22"
+
+[node name="Debug" type="Node" parent="Settings" unique_id=1114600736]
+script = ExtResource("3_0d3d8")
+metadata/_custom_type_script = "uid://bgo0xleuljupg"
+
+[node name="RandomValue" type="Node" parent="Settings/Debug" unique_id=2047631806]
+script = ExtResource("3_ehfkc")
+_default_value = 0.0
+metadata/_custom_type_script = "uid://dula7mb62nx22"

@@ -2,49 +2,18 @@
 
 extends TabContainer
 
-@export_tool_button("Regenerate settings", "ToolAddNode") var generate = _generate
+
+## Regenerate the settings menu when starting the game.
+## Uncheck this if you want to preserve custom changes to the settings menu
+@export var generate_on_start: bool = true
+
+@export_tool_button("Generate all settings", "ToolAddNode") var generate = _generate
 @export_tool_button("Remove all settings", "Remove") var delete = _remove
 
-@export_group("Setting categories")
 
-# this is actually a Dictionary[String, Nil] (a.k.a. a set)
-var setting_categories_set: Dictionary = {}
-
-
-func _get_property_list() -> Array[Dictionary]:
-	if not Engine.is_editor_hint():
-		return []
-
-	var properties: Array[Dictionary] = []
-
-	var available_categories = []
-	for category in SettingsList.setting_categories:
-		available_categories.append(category)
-
-	for category in available_categories:
-		properties.append({
-			"name": category,
-			"type": TYPE_BOOL,
-			"usage": PROPERTY_USAGE_EDITOR,
-		})
-
-	return properties
-
-
-func _get(property: StringName) -> Variant:
-	if property in SettingsList.setting_categories:
-		return setting_categories_set.has(property)
-	return null
-
-
-func _set(property: StringName, value: Variant) -> bool:
-	if property in SettingsList.setting_categories:
-		if value == true:
-			setting_categories_set[property] = null
-		else:
-			setting_categories_set.erase(property)
-		return true
-	return false
+func _ready() -> void:
+	if generate_on_start and not Engine.is_editor_hint():
+		_generate()
 
 
 func _remove() -> void:
@@ -58,9 +27,9 @@ func _remove() -> void:
 
 func _generate() -> void:
 	_remove()
-	for category in setting_categories_set:
+	for category in SettingsManager.settings.get_children():
 		var new_tab = ScrollContainer.new()
-		new_tab.name = category
+		new_tab.name = category.display_name
 		add_child(new_tab)
 		new_tab.owner = get_tree().edited_scene_root
 
@@ -71,20 +40,8 @@ func _generate() -> void:
 		_init_settings_tab(v_box_container, category)
 
 
-func _init_settings_tab(container: Container, category_name: String) -> void:
-	var settings_category = SettingsList.setting_categories[category_name]
-	for property in settings_category.get_property_list():
-		if property.class_name != "Setting":
-			continue
-		var setting = settings_category.get(property.name)
-		if setting == null:
-			printerr(
-				"Setting ",
-				property.name,
-				" is null. If this setting was just added",
-				" to SettingsList, restarting Godot should help. (I know that sounds stupid)"
-			)
-
+func _init_settings_tab(container: Container, category: Node) -> void:
+	for setting in category.get_children():
 		match typeof(setting.value):
 			TYPE_BOOL:
 				_create_checkbox(container, setting)
@@ -95,8 +52,11 @@ func _init_settings_tab(container: Container, category_name: String) -> void:
 			_:
 				printerr(
 					(
-						str(setting.resource_path)
-						+ ": unsupported type: "
+						"Setting: \""
+						+ setting.name
+						+ "\" ("
+						+ str(setting.get_path())
+						+ "): unsupported type: "
 						+ type_string(typeof(setting.value))
 					)
 				)
@@ -128,7 +88,7 @@ func _create_checkbox(container: Container, setting: Setting) -> void:
 
 	var connector = SettingConnector.new()
 	connector.name = "SettingConnector"
-	connector.setting = setting
+	connector.setting_path = setting.get_path()
 	checkbox.add_child(connector)
 	connector.owner = get_tree().edited_scene_root
 
@@ -146,14 +106,14 @@ func _create_spinbox(container: Container, setting: Setting) -> void:
 	spinbox.allow_greater = true
 	spinbox.allow_lesser = true
 	spinbox.custom_arrow_step = 0.5
-	spinbox.step = 0
+	spinbox.step = 0.001
 	spinbox.value = setting.value
 	label_container.add_child(spinbox)
 	spinbox.owner = get_tree().edited_scene_root
 
 	var connector = SettingConnector.new()
 	connector.name = "SettingConnector"
-	connector.setting = setting
+	connector.setting_path = setting.get_path()
 	spinbox.add_child(connector)
 	connector.owner = get_tree().edited_scene_root
 
@@ -174,7 +134,7 @@ func _create_line_entry(container: Container, setting: Setting) -> void:
 
 	var connector = SettingConnector.new()
 	connector.name = "SettingConnector"
-	connector.setting = setting
+	connector.setting_path = setting.get_path()
 	entry.add_child(connector)
 	connector.owner = get_tree().edited_scene_root
 

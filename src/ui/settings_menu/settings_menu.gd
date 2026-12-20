@@ -5,6 +5,7 @@ extends Control
 
 func _ready():
 	visibility_changed.connect(_on_visibility_changed)
+	hide()
 
 
 func _on_visibility_changed():

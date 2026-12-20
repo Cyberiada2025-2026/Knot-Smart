@@ -9,8 +9,8 @@ extends Camera3D
 var reference: Node3D
 
 func _ready():
-	SettingsList.graphics.field_of_view.updated.connect(_update_fov)
-	_update_fov(SettingsList.graphics.field_of_view.value)
+	SettingsManager.get_setting(SettingsList.graphics.field_of_view).updated.connect(_update_fov)
+	_update_fov(SettingsManager.get_setting(SettingsList.graphics.field_of_view).value)
 
 
 func _process(_delta: float) -> void:

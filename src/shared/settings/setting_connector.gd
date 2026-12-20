@@ -1,4 +1,3 @@
-@tool
 class_name SettingConnector
 extends Node
 
@@ -7,14 +6,15 @@ extends Node
 
 signal setting_updated(new_value: Variant)
 
-@export var setting: Setting
-@export var emit_signal_during_ready: bool = true
+@export var setting_path: String
+
+var setting: Node = null
 
 
 func _ready() -> void:
+	setting = get_node(setting_path)
+
 	setting.updated.connect(setting_updated.emit)
-	if emit_signal_during_ready:
-		setting_updated.emit(setting.value)
 
 
 func set_setting_value(new_value: Variant) -> void:

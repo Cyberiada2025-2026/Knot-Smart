@@ -6,8 +6,8 @@ var active_sprite: Node2D
 
 
 func _ready() -> void:
-	SettingsList.debug.random_value.updated.connect(update_label)
-	update_label(SettingsList.debug.random_value.value)
+	SettingsManager.get_setting(SettingsList.debug.random_value).updated.connect(update_label)
+	update_label(SettingsManager.get_setting(SettingsList.debug.random_value).value)
 
 
 func update_label(value) -> void:
@@ -19,7 +19,7 @@ func _on_randomize_pressed() -> void:
 	var new_value = snappedf(random.randf() * 100, 0.01)
 	print("Randomize! (", new_value, ")")
 
-	SettingsList.debug.random_value.value = new_value
+	SettingsManager.get_setting(SettingsList.debug.random_value).value = new_value
 
 
 func _on_save_settings_pressed() -> void:
@@ -45,8 +45,8 @@ func _on_spawn_pressed() -> void:
 	active_sprite = load("res://scenes/debug/settings/settings_debug_sprite.tscn").instantiate()
 	add_child(active_sprite)
 
-	SettingsList.debug.random_value.updated.connect(active_sprite.update_label)
-	active_sprite.update_label(SettingsList.debug.random_value.value)
+	SettingsManager.get_setting(SettingsList.debug.random_value).updated.connect(active_sprite.update_label)
+	active_sprite.update_label(SettingsManager.get_setting(SettingsList.debug.random_value).value)
 
 
 func _on_destroy_pressed() -> void:

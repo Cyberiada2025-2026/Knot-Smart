@@ -1,13 +1,21 @@
 @tool
 class_name Setting
-extends Resource
+extends Node
 
 ## See docs for details on how to create and use settings
 
 signal updated(value: Variant)
+signal internal_state_changed
 
-@export var _default_value: Variant
-@export var _display_name: String
+@export var _default_value: Variant:
+	set(new_value):
+		_default_value = new_value
+		internal_state_changed.emit()
+
+@export var _display_name: String:
+	set(new_value):
+		_display_name = new_value
+		internal_state_changed.emit()
 
 var default_value: Variant:
 	get:
@@ -24,20 +32,12 @@ var display_name: String:
 	get:
 		if _display_name:
 			return _display_name
-		# else: return just the name from resource_path (eg.: "settings/debug/test.tres" -> "test")
-		var name = resource_path.rsplit("/", true, 1)[-1]
-		return name.split(".")[0]
+		return name
 
 var _value: Variant
 
 
-func _init() -> void:
-	# Not using `SettingManager.register_setting()` here,
-	# because `@export` variables and `resource_path` are not initialized yet
-	SettingsManager.queue_register_setting(self)
-
-
-func initialize() -> void:
+func _ready() -> void:
 	_value = _default_value
 
 

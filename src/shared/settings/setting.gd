@@ -39,5 +39,13 @@ func _ready() -> void:
 	_value = _default_value
 
 
+
+func _get_configuration_warnings() -> PackedStringArray:
+	var warnings = []
+	if get_parent() is not SettingCategory:
+		warnings.append("Setting should be a child of SettingCategory")
+	return warnings
+
+
 func restore_default() -> void:
 	value = _default_value

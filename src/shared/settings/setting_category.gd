@@ -40,7 +40,7 @@ func _on_setting_internal_state_changed() -> void:
 	internal_state_changed.emit()
 
 
-func _get_configuration_warnings():
+func _get_configuration_warnings() -> PackedStringArray:
 	var warnings = []
 	for setting in get_children():
 		if setting is not Setting:

@@ -28,7 +28,7 @@ func _on_category_internal_state_changed() -> void:
 	update_configuration_warnings()
 
 
-func _get_configuration_warnings():
+func _get_configuration_warnings() -> PackedStringArray:
 	var warnings = []
 	for category in get_children():
 		if category is not SettingCategory:
@@ -41,9 +41,9 @@ func _get_configuration_warnings():
 		warnings.append(
 			(
 				"SettingsList and/or the main instance of SettingsManager autoload"
-				+ "is not up-to-date.\n"
+				+ " is not up-to-date.\n"
 				+ "Please update SettingsList and SettingsManager"
-				+ "(i.e. press the button in this node)."
+				+ " (i.e. press the button in this node)."
 			)
 		)
 

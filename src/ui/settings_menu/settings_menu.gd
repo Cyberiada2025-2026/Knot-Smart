@@ -25,7 +25,7 @@ func _unhandled_input(event):
 
 
 func _close_settings_window():
-	SettingsManager.load_settings()
+	SettingsManager.load_settings() # cancel unsaved changes
 	hide()
 
 
@@ -33,17 +33,14 @@ func switch_to_tab(tab_idx):
 	tab_container.current_tab = posmod(tab_idx, tab_container.get_tab_count())
 
 
-func _on_back_pressed():
+func _on_save_and_close_pressed():
+	SettingsManager.save_settings()
 	_close_settings_window()
 
 
-func _on_reset_pressed():
+func _on_cancel_changes_pressed():
 	SettingsManager.load_settings()
 
 
-func _on_save_pressed():
-	SettingsManager.save_settings()
-
-
-func _on_default_pressed():
+func _on_restore_defaults_pressed():
 	SettingsManager.reset_settings()

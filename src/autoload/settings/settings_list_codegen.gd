@@ -2,6 +2,7 @@
 extends Node
 
 @export_tool_button("Update SettingsList and SettingsManager", "Script") var gen = _button_generate
+@export var add_comments: bool = false
 
 
 func _ready() -> void:
@@ -34,16 +35,11 @@ func _get_configuration_warnings() -> PackedStringArray:
 		if category is not SettingCategory:
 			warnings.append(category.name + " must be of type: SettingCategory")
 
-	var file := FileAccess.open("res://autoload/settings/settings_list.gd", FileAccess.READ)
-	var old_content := file.get_as_text()
-	file.close()
-	if old_content != _get_settings_list_code_string():
+	if SettingsList._settings_hash != _get_settings_hash():
 		warnings.append(
 			(
-				"SettingsList and/or the main instance of SettingsManager autoload"
-				+ " is not up-to-date.\n"
-				+ "Please update SettingsList and SettingsManager"
-				+ " (i.e. press the button in this node)."
+				"Please press the 'Update SettingsList and SettingsManager' button.\n"
+				+ "(SettingsList and/or the settings autoloads are not up-to-date)"
 			)
 		)
 
@@ -55,12 +51,18 @@ func _button_generate() -> void:
 	update_configuration_warnings()
 
 
-func _get_settings_list_code_string() -> String:
+func _get_settings_list_code_string(
+	add_code_comments: bool = false,
+	add_hash: bool = false,
+) -> String:
 	var output = [_get_preamble_string()]
 	for child in get_children():
-		output.append(_get_category_class_string(child))
+		output.append(_get_category_class_string(child, add_code_comments))
 	for child in get_children():
-		output.append(_get_category_instance_string(child))
+		output.append(_get_category_instance_string(child, add_code_comments))
+
+	if add_hash:
+		output.append(_get_hash_variable_string())
 
 	return "".join(output)
 
@@ -69,8 +71,9 @@ func regenerate_settings_list() -> void:
 	print("REGENERATING SETTINGS LIST")
 
 	var file := FileAccess.open("res://autoload/settings/settings_list.gd", FileAccess.WRITE)
-	file.store_string(_get_settings_list_code_string())
+	file.store_string(_get_settings_list_code_string(add_comments, true))
 	file.close()
+	SettingsList._settings_hash = _get_settings_hash()
 
 	var copy_of_self = duplicate()
 	var old_settings = SettingsManager.settings
@@ -93,16 +96,18 @@ extends Node
 """
 
 
-func _get_category_class_string(category: Node) -> String:
+func _get_category_class_string(category: Node, add_code_comments: bool = false) -> String:
 	var ret := ""
-	ret += "# Display name: '" + category._display_name + "'\n"
+	if add_code_comments:
+		ret += "# Display name: '" + category._display_name + "'\n"
 	ret += "class _" + category.name + ":\n"
 	if category.get_child_count() == 0:
 		ret += "	pass\n"
 	else:
 		for setting in category.get_children():
-			ret += "	# Display name: '" + setting._display_name + "'\n"
-			ret += "	# Default value: " + str(setting.default_value) + "\n"
+			if add_code_comments:
+				ret += "	# Display name: '" + setting._display_name + "'\n"
+				ret += "	# Default value: " + str(setting.default_value) + "\n"
 			ret += "	var " + StringUtilities.node_name_to_snake_case(setting.name) + " := "
 			ret += '"' + category.name + "/" + setting.name + '"'
 			ret += "\n"
@@ -111,7 +116,7 @@ func _get_category_class_string(category: Node) -> String:
 	return ret
 
 
-func _get_category_instance_string(category: Node) -> String:
+func _get_category_instance_string(category: Node, _add_code_comments: bool = false) -> String:
 	return (
 		"var "
 		+ StringUtilities.node_name_to_snake_case(category.name)
@@ -119,3 +124,15 @@ func _get_category_instance_string(category: Node) -> String:
 		+ category.name
 		+ ".new()\n"
 	)
+
+
+func _get_hash_variable_string() -> String:
+	return (
+		"\nvar _settings_hash := \""
+		+ _get_settings_hash()
+		+ "\"\n"
+	)
+
+
+func _get_settings_hash() -> String:
+	return _get_settings_list_code_string(true, false).sha256_text()

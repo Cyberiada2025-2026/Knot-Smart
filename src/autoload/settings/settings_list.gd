@@ -7,39 +7,27 @@ extends Node
 #     and regenerate this file.
 
 
-# Display name: ''
 class _General:
 	pass
 
 
-# Display name: ''
 class _Graphics:
-	# Display name: ''
-	# Default value: 75.0
 	var field_of_view := "Graphics/FieldOfView"
 
 
-# Display name: ''
 class _Audio:
 	pass
 
 
-# Display name: ''
 class _Gameplay:
 	pass
 
 
-# Display name: ''
 class _Accessibility:
-	# Display name: ''
-	# Default value: true
 	var use_crt_filter := "Accessibility/UseCrtFilter"
 
 
-# Display name: ''
 class _Debug:
-	# Display name: ''
-	# Default value: 0.0
 	var random_value := "Debug/RandomValue"
 
 
@@ -49,3 +37,5 @@ var audio := _Audio.new()
 var gameplay := _Gameplay.new()
 var accessibility := _Accessibility.new()
 var debug := _Debug.new()
+
+var _settings_hash := "4e3a1d82c7a6e6c29810663d5f8194a045bed07def813480f4def6d76d378086"

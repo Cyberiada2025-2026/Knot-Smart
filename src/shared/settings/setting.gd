@@ -39,7 +39,6 @@ func _ready() -> void:
 	_value = _default_value
 
 
-
 func _get_configuration_warnings() -> PackedStringArray:
 	var warnings = []
 	if get_parent() is not SettingCategory:

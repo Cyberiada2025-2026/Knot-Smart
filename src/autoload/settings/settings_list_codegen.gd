@@ -127,11 +127,7 @@ func _get_category_instance_string(category: Node, _add_code_comments: bool = fa
 
 
 func _get_hash_variable_string() -> String:
-	return (
-		"\nvar _settings_hash := \""
-		+ _get_settings_hash()
-		+ "\"\n"
-	)
+	return '\nvar _settings_hash := "' + _get_settings_hash() + '"\n'
 
 
 func _get_settings_hash() -> String:

@@ -25,7 +25,7 @@ func _unhandled_input(event):
 
 
 func _close_settings_window():
-	SettingsManager.load_settings() # cancel unsaved changes
+	SettingsManager.load_settings()  # cancel unsaved changes
 	hide()
 
 
